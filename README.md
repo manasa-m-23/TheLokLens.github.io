@@ -41,8 +41,17 @@
 
 ```text
 TheLokLens.github.io/
-├── index.html    # Main single-page website (HTML, CSS & JavaScript)
-└── README.md     # Project documentation
+├── assets/
+│   ├── banner.png                  # Site header banner
+│   └── logo.png                    # Site logo & favicon
+├── data-stories/
+│   ├── delimitation.pdf            # Delimitation in India report
+│   └── heatwaves.pdf               # Heatwave Crisis in India report
+├── policy-briefs/
+│   ├── explainable-ai.pdf          # Explainable AI policy brief
+│   └── tribal-policy.pdf           # Tribal Social Security policy brief
+├── index.html                      # Main single-page website (HTML, CSS & JavaScript)
+└── README.md                       # Project documentation
 ```
 
 ---
