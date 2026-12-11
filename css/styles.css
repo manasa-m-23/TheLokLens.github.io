@@ -604,15 +604,21 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
-  border-radius: 5px;
+  padding: 9px 18px;
+  border-radius: 999px;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out);
+  box-shadow: 0 2px 6px rgba(28, 38, 36, 0.08);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out), box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 5px 14px rgba(28, 38, 36, 0.14);
 }
 
 .icon {
@@ -639,24 +645,22 @@ a {
   background-color: var(--maroon-dark);
 }
 
-.btn-secondary {
-  background-color: var(--pine);
-  color: var(--cream);
+.btn-github {
+  background-color: #24292f;
+  color: #ffffff;
 }
 
-.btn-secondary:hover {
-  background-color: var(--pine-dark);
+.btn-github:hover {
+  background-color: #161b22;
 }
 
-.btn-outline {
-  background-color: transparent;
-  color: var(--pine);
-  border-color: var(--border-strong);
+.btn-linkedin {
+  background-color: #0a66c2;
+  color: #ffffff;
 }
 
-.btn-outline:hover {
-  border-color: var(--pine);
-  background-color: rgba(43, 71, 67, 0.05);
+.btn-linkedin:hover {
+  background-color: #004182;
 }
 
 .btn-cream {
@@ -666,14 +670,6 @@ a {
 
 .btn-cream:hover {
   background-color: #ffffff;
-}
-
-.btn-placeholder {
-  background-color: var(--paper);
-  color: var(--ink-muted);
-  border: 1px dashed var(--border-strong);
-  cursor: default;
-  font-weight: 500;
 }
 
 /* --------------------------------------------------------------------------
