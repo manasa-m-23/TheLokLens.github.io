@@ -34,6 +34,7 @@
 - [Delimitation in India — Data Story](https://github.com/manasa-m-23/Delimitation-India-Data-Story)
 - [India's Heatwave Crisis (2011–2021) — Data Story](https://github.com/manasa-m-23/Heatwave-Data_Stories)
 - [Cybersecurity Risk Assessment for Public Policy](https://github.com/manasa-m-23/Cybersecurity-Risk-Assessment)
+- [Carbon Emissions & Economic Growth in India (1950–2022) — Capstone](https://github.com/manasa-m-23/India-Carbon-Emissions-Analysis)
 
 ---
 
