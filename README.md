@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="The LokLens Logo" width="140">
+</p>
+
 # The LokLens — Public Policy Research & Data Storytelling
 
 [![Website](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-8c3839)](https://manasa-m-23.github.io/TheLokLens.github.io/)
