@@ -2,423 +2,376 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The LokLens — Seeing Public Issues Clearly</title>
+  <meta name="description" content="The LokLens is an independent public policy initiative by Manasa M., transforming complex public policy issues into accessible, evidence-based insights through research, data visualization, and policy analytics.">
   <link rel="icon" type="image/png" href="assets/logo.png">
-  <style>
-    * {
-      box-sizing: border-box;
-    }
 
-    body {
-      font-family: Georgia, serif;
-      background-color: #fff3c2;
-      color: #1f2927;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
-    }
+  <!-- Free editorial Google Fonts: Newsreader (serif), Source Sans 3 (body), IBM Plex Mono (metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 
-    .header-images {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 30vh;
-      min-height: 180px;
-      max-height: 300px;
-      background-color: #cedeeb;
-      overflow: hidden;
-      margin: 0;
-      padding: 0;
-    }
-
-    .logo {
-      width: 32%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .banner {
-      width: 68%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .tab {
-      display: flex;
-      flex-wrap: wrap;
-      width: 100%;
-      border-top: 2px solid #cedeeb;
-      border-bottom: 2px solid #cedeeb;
-      background-color: #8c3839;
-    }
-
-    .tab button {
-      background-color: inherit;
-      border: none;
-      outline: none;
-      cursor: pointer;
-      padding: 14px 16px;
-      transition: background-color 0.25s, color 0.25s;
-      color: #ffffff;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      flex: 1 1 160px;
-    }
-
-    .tab button:hover,
-    .tab button.active {
-      background-color: #cedeeb;
-      color: #1f2927;
-      font-weight: bold;
-    }
-
-    .tabcontent {
-      display: none;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 28px 20px 48px;
-    }
-
-    .tabcontent.active-section {
-      display: block;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 38px;
-      color: #2b4743;
-      margin: 8px 0 16px;
-    }
-
-    .section-subtitle {
-      font-size: 20px;
-      font-weight: normal;
-      color: #2b4743;
-      margin-bottom: 18px;
-    }
-
-    .accordion {
-      background-color: #8c3839;
-      color: #fdfafa;
-      cursor: pointer;
-      padding: 16px 20px;
-      width: 100%;
-      border: 2px double #1f2927;
-      text-align: center;
-      outline: none;
-      font-family: Georgia, serif;
-      font-size: 21px;
-      transition: background-color 0.3s;
-      margin-top: 10px;
-    }
-
-    .accordion.active,
-    .accordion:hover {
-      background-color: #2b4743;
-    }
-
-    .accordion::after {
-      content: '\002B';
-      color: #fdfafa;
-      font-weight: bold;
-      float: right;
-      margin-left: 8px;
-    }
-
-    .accordion.active::after {
-      content: '\2212';
-    }
-
-    .panel {
-      padding: 0 20px;
-      background-color: #ffffff;
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.25s ease-out;
-      border-left: 1px solid #d9d0b0;
-      border-right: 1px solid #d9d0b0;
-    }
-
-    .panel p {
-      font-size: 19px;
-      margin: 16px 0;
-    }
-
-    .card-dark {
-      background: #2b4743;
-      color: #fff3c2;
-      padding: 24px;
-      margin-top: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
-      text-align: center;
-    }
-
-    .card-dark h2 {
-      color: #fff3c2;
-      margin-top: 0;
-    }
-
-    .card-light {
-      background: #ffffff;
-      color: #1f2927;
-      padding: 24px;
-      margin-top: 24px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    .card-light h2 {
-      color: #2b4743;
-      margin-top: 0;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .card-dark .btn-group {
-      justify-content: center;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-family: Georgia, serif;
-      font-size: 16px;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-    }
-
-    .btn:hover {
-      opacity: 0.9;
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background-color: #8c3839;
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background-color: #2b4743;
-      color: #fff3c2;
-    }
-
-    .btn-cream {
-      background-color: #fff3c2;
-      color: #2b4743;
-      font-weight: bold;
-    }
-
-    footer {
-      text-align: center;
-      padding: 18px 16px;
-      font-size: 14px;
-      color: #4a5552;
-      border-top: 1px solid #e2d49d;
-      margin-top: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .header-images {
-        flex-direction: column;
-        height: auto;
-        max-height: none;
-        padding: 8px 0;
-      }
-
-      .logo,
-      .banner {
-        width: 90%;
-        max-height: 160px;
-      }
-
-      .tab button {
-        font-size: 16px;
-        padding: 11px 10px;
-      }
-
-      .section-title {
-        font-size: 30px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body id="top">
 
-  <header class="header-images">
-    <img src="assets/logo.png" alt="The LokLens Logo" class="logo">
-    <img src="assets/banner.png" alt="The LokLens — Seeing public issues clearly" class="banner">
+  <!-- Masthead -->
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <a href="#top" class="masthead-brand" aria-label="The LokLens Home">
+        <img src="assets/logo.png" alt="The LokLens Logo" class="masthead-logo">
+        <img src="assets/banner.png" alt="The LokLens — Seeing public issues clearly" class="masthead-banner">
+      </a>
+    </div>
   </header>
 
-  <nav class="tab" aria-label="Main sections">
-    <button class="tablinks active" onclick="openSection(event, 'About')">About</button>
-    <button class="tablinks" onclick="openSection(event, 'Policy Briefs')">Policy Briefs</button>
-    <button class="tablinks" onclick="openSection(event, 'Data Stories')">Data Stories</button>
-    <button class="tablinks" onclick="openSection(event, 'Policy Analytics Lab')">Policy Analytics Lab</button>
-    <button class="tablinks" onclick="openSection(event, 'Get Involved')">Get Involved</button>
+  <!-- Sticky Editorial Navigation -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+    <div class="nav-inner">
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link is-active" data-section="about">About</a>
+        <a href="#policy-briefs" class="nav-link" data-section="policy-briefs">Policy Briefs</a>
+        <a href="#data-stories" class="nav-link" data-section="data-stories">Data Stories</a>
+        <a href="#policy-analytics-lab" class="nav-link" data-section="policy-analytics-lab">Policy Analytics Lab</a>
+        <a href="#author" class="nav-link" data-section="author">About the Author</a>
+        <a href="#get-involved" class="nav-link" data-section="get-involved">Get Involved</a>
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+      </div>
+    </div>
   </nav>
 
-  <main>
-    <section id="About" class="tabcontent active-section">
-      <h1 class="section-title">About</h1>
-      <h2 class="section-subtitle">Making Public Policy Understandable Through Research, Data &amp; Analytics</h2>
-      <p>
-        LokLens is an independent initiative dedicated to transforming complex public policy issues into accessible,
-        evidence-based insights through research, data visualization, and policy analytics.
-      </p>
+  <main class="page-main">
 
-      <button class="accordion" type="button">Vision Statement</button>
-      <div class="panel">
-        <p>&ldquo;A society where people clearly understand the civic issues that shape their lives and are empowered to engage with them thoughtfully.&rdquo;</p>
-      </div>
+    <!-- 01. About -->
+    <section id="about" class="section reveal">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">01 / Initiative</p>
+          <h1 class="section-title">About</h1>
+          <p class="section-lead">Making Public Policy Understandable Through Research, Data &amp; Analytics</p>
+        </header>
 
-      <button class="accordion" type="button">Mission</button>
-      <div class="panel">
-        <p>&ldquo;To create accessible, citizen-focused learning spaces that explore public issues through data, dialogue, discussions and shared insight that enable people to better understand challenges and contribute to informed civic awareness.&rdquo;</p>
-      </div>
-    </section>
-
-    <section id="Policy Briefs" class="tabcontent">
-      <h1 class="section-title">Policy Briefs</h1>
-      <h2 class="section-subtitle">
-        Delivering concise, evidence-based analyses of contemporary policy issues by synthesizing research and legal frameworks into accessible insights for informed civic engagement.
-      </h2>
-
-      <article class="card-dark">
-        <h2>Explainable AI</h2>
-        <div class="btn-group">
-          <a class="btn btn-cream" href="policy-briefs/explainable-ai.pdf" target="_blank" rel="noopener">📖 Read Report</a>
+        <div class="prose">
+          <p>
+            LokLens is an independent initiative dedicated to transforming complex public policy issues into accessible,
+            evidence-based insights through research, data visualization, and policy analytics.
+          </p>
         </div>
-      </article>
 
-      <article class="card-dark">
-        <h2>Tribal Social Security</h2>
-        <div class="btn-group">
-          <a class="btn btn-cream" href="policy-briefs/tribal-policy.pdf" target="_blank" rel="noopener">📖 Read Report</a>
-        </div>
-      </article>
-    </section>
+        <div class="accordion-group" role="region" aria-label="Vision and Mission">
+          <div class="accordion-item is-open">
+            <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="panel-vision" id="trigger-vision">
+              <span class="accordion-label">Vision Statement</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="panel-vision" role="region" aria-labelledby="trigger-vision">
+              <div class="accordion-panel-inner">
+                <blockquote class="editorial-quote">
+                  &ldquo;A society where people clearly understand the civic issues that shape their lives and are empowered to engage with them thoughtfully.&rdquo;
+                </blockquote>
+              </div>
+            </div>
+          </div>
 
-    <section id="Data Stories" class="tabcontent">
-      <h1 class="section-title">Data Stories</h1>
-      <h2 class="section-subtitle">
-        Transforming complex public issues into compelling visual narratives through data, helping citizens explore evidence, understand trends, and engage with policy conversations more clearly.
-      </h2>
-
-      <article class="card-light">
-        <h2>Delimitation in India</h2>
-        <p><strong>Published:</strong> July 2026</p>
-        <p>
-          A data-driven examination of demographic trends, parliamentary representation, and the policy debate
-          surrounding delimitation in India.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn-primary" href="data-stories/delimitation.pdf" target="_blank" rel="noopener">📖 Read Report</a>
-          <a class="btn btn-secondary" href="https://github.com/manasa-m-23/Delimitation-India-Data-Story" target="_blank" rel="noopener">💻 GitHub</a>
-        </div>
-      </article>
-
-      <article class="card-light">
-        <h2>Heatwave Crisis in India</h2>
-        <p><strong>Published:</strong> July 2026</p>
-        <p>
-          A data-driven examination of heatwave trends and mortality rates due to heatwaves across Indian states.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn-primary" href="data-stories/heatwaves.pdf" target="_blank" rel="noopener">📖 Read Report</a>
-          <a class="btn btn-secondary" href="https://github.com/manasa-m-23/Heatwave-Data_Stories" target="_blank" rel="noopener">💻 GitHub</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="Policy Analytics Lab" class="tabcontent">
-      <h1 class="section-title">Policy Analytics Lab</h1>
-      <h2 class="section-subtitle">
-        A collection of analytical projects that apply data science, statistics, and machine learning to public policy challenges, demonstrating how data can inform better governance and decision-making.
-      </h2>
-
-      <article class="card-light">
-        <h2>Evaluating Continuous Comprehensive Evaluation (CCE) under NEP 2020</h2>
-        <p><strong>Published:</strong> 2026 · Mangaluru, Karnataka</p>
-        <p>
-          A quantitative study examining the relationship between administrative burden, perceived teaching quality,
-          and teacher-reported student learning indicators across government and private schools under India&rsquo;s NEP 2020.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn-primary" href="https://github.com/manasa-m-23/CCE-NEP-2020-Policy-Analysis/blob/main/CCE%20.pdf" target="_blank" rel="noopener">📖 Read Paper</a>
-          <a class="btn btn-secondary" href="https://github.com/manasa-m-23/CCE-NEP-2020-Policy-Analysis" target="_blank" rel="noopener">💻 GitHub</a>
-        </div>
-      </article>
-
-      <article class="card-light">
-        <h2>Cybersecurity Risk Assessment for Public Policy</h2>
-        <p><strong>Published:</strong> July 2026</p>
-        <p>
-          An exploratory analytics and machine learning study of 3,000 global cybersecurity incidents (2015&ndash;2024),
-          evaluating statistical drivers of financial loss and constructing a composite Cybersecurity Risk Index.
-        </p>
-        <div class="btn-group">
-          <a class="btn btn-secondary" href="https://github.com/manasa-m-23/Cybersecurity-Risk-Assessment" target="_blank" rel="noopener">💻 GitHub</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="Get Involved" class="tabcontent">
-      <h1 class="section-title">Get Involved</h1>
-      <div class="card-light" style="text-align: center;">
-        <h2>Wish to join, volunteer, support, or connect with us?</h2>
-        <p>
-          Explore our open research repositories, notebooks, and datasets on GitHub or reach out to collaborate on upcoming
-          policy briefs and data stories.
-        </p>
-        <div class="btn-group" style="justify-content: center;">
-          <a class="btn btn-secondary" href="https://github.com/manasa-m-23" target="_blank" rel="noopener">💻 Follow on GitHub</a>
+          <div class="accordion-item is-open">
+            <button class="accordion-trigger" type="button" aria-expanded="true" aria-controls="panel-mission" id="trigger-mission">
+              <span class="accordion-label">Mission</span>
+              <span class="accordion-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="panel-mission" role="region" aria-labelledby="trigger-mission">
+              <div class="accordion-panel-inner">
+                <blockquote class="editorial-quote">
+                  &ldquo;To create accessible, citizen-focused learning spaces that explore public issues through data, dialogue, discussions and shared insight that enable people to better understand challenges and contribute to informed civic awareness.&rdquo;
+                </blockquote>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- 02. Policy Briefs -->
+    <section id="policy-briefs" class="section section-alt reveal">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">02 / Policy Briefs</p>
+          <h2 class="section-title">Policy Briefs</h2>
+          <p class="section-lead">
+            Delivering concise, evidence-based analyses of contemporary policy issues by synthesizing research and legal frameworks into accessible insights for informed civic engagement.
+          </p>
+        </header>
+
+        <div class="briefs-grid">
+          <article class="brief-card">
+            <div class="brief-card-body">
+              <p class="meta-tag meta-tag-light">Policy Brief · 01</p>
+              <h3 class="brief-card-title">Explainable AI</h3>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-cream" href="policy-briefs/explainable-ai.pdf" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Read Report</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="brief-card">
+            <div class="brief-card-body">
+              <p class="meta-tag meta-tag-light">Policy Brief · 02</p>
+              <h3 class="brief-card-title">Tribal Social Security</h3>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-cream" href="policy-briefs/tribal-policy.pdf" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Read Report</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Data Stories -->
+    <section id="data-stories" class="section reveal">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">03 / Data Stories</p>
+          <h2 class="section-title">Data Stories</h2>
+          <p class="section-lead">
+            Transforming complex public issues into compelling visual narratives through data, helping citizens explore evidence, understand trends, and engage with policy conversations more clearly.
+          </p>
+        </header>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="meta-tag">Published: July 2026</span>
+              <span class="meta-pill">Data Story · 01</span>
+            </div>
+            <h3 class="pub-title">Delimitation in India</h3>
+            <p class="pub-desc">
+              A data-driven examination of demographic trends, parliamentary representation and the policy debate
+              surrounding delimitation in India.
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="data-stories/delimitation.pdf" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Read Report</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/manasa-m-23/Delimitation-India-Data-Story" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="meta-tag">Published: July 2026</span>
+              <span class="meta-pill">Data Story · 02</span>
+            </div>
+            <h3 class="pub-title">Heatwave Crisis in India</h3>
+            <p class="pub-desc">
+              A data-driven examination of heatwave trends and mortality rates due to heatwaves across Indian states.
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="data-stories/heatwaves.pdf" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Read Report</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/manasa-m-23/Heatwave-Data_Stories" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Policy Analytics Lab -->
+    <section id="policy-analytics-lab" class="section section-alt reveal">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">04 / Policy Analytics Lab</p>
+          <h2 class="section-title">Policy Analytics Lab</h2>
+          <p class="section-lead">
+            A collection of analytical projects that apply data science, statistics, and machine learning to public policy challenges, demonstrating how data can inform better governance and decision-making.
+          </p>
+        </header>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="meta-tag">Published: 2026 · Mangaluru, Karnataka</span>
+              <span class="meta-pill">Empirical Study</span>
+            </div>
+            <h3 class="pub-title">Evaluating Continuous Comprehensive Evaluation (CCE) under NEP 2020</h3>
+            <p class="pub-desc">
+              A quantitative study examining the relationship between administrative burden, perceived teaching quality,
+              and teacher-reported student learning indicators across government and private schools under India&rsquo;s NEP 2020.
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="https://github.com/manasa-m-23/CCE-NEP-2020-Policy-Analysis/blob/main/CCE%20.pdf" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Read Paper</span>
+                <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/manasa-m-23/CCE-NEP-2020-Policy-Analysis" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="meta-tag">Published: July 2026</span>
+              <span class="meta-pill">Analytics &amp; ML</span>
+            </div>
+            <h3 class="pub-title">Cybersecurity Risk Assessment for Public Policy</h3>
+            <p class="pub-desc">
+              An exploratory analytics and machine learning study of 3,000 global cybersecurity incidents (2015&ndash;2024),
+              evaluating statistical drivers of financial loss and constructing a composite Cybersecurity Risk Index.
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-outline" href="https://github.com/manasa-m-23/Cybersecurity-Risk-Assessment" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. About the Author (Secondary Portfolio Note) -->
+    <section id="author" class="section reveal">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">05 / Founder &amp; Researcher</p>
+          <h2 class="section-title">About the Author</h2>
+        </header>
+
+        <div class="author-card">
+          <div class="author-main">
+            <h3 class="author-name">Manasa M.</h3>
+            <p class="author-role">Founder, The LokLens · Public Policy Research, Law &amp; Data Analytics</p>
+            <p class="author-bio">
+              Working at the intersection of public policy, legal frameworks, and quantitative data analysis.
+              Through The LokLens, I publish empirical studies, policy briefs, and open data stories examining
+              education reform, parliamentary representation, climate resilience, and technology governance using
+              Python, statistical modeling, and reproducible notebooks.
+            </p>
+
+            <div class="skill-tags" aria-label="Research and analytical tools">
+              <span class="skill-tag">Public Policy &amp; Law</span>
+              <span class="skill-tag">Quantitative Analysis</span>
+              <span class="skill-tag">Python · Pandas · SciPy</span>
+              <span class="skill-tag">Statsmodels · Scikit-learn</span>
+              <span class="skill-tag">Data Storytelling</span>
+            </div>
+
+            <div class="card-actions">
+              <a class="btn btn-secondary" href="https://github.com/manasa-m-23" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span>GitHub Profile</span>
+                <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+              </a>
+
+              <!--
+                RESUME / CV PLACEHOLDER:
+                When ready, add your PDF at docs/resume.pdf and replace this <span> with:
+                <a class="btn btn-outline" href="docs/resume.pdf" target="_blank" rel="noopener">
+                  <span>Curriculum Vitae (PDF)</span>
+                  <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              -->
+              <span class="btn btn-placeholder" aria-disabled="true" title="Upload docs/resume.pdf to activate this link">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>Resume / CV (Coming Soon)</span>
+              </span>
+            </div>
+          </div>
+
+          <aside class="author-repos" aria-label="Open research repositories">
+            <p class="meta-tag">Open Research Repositories</p>
+            <ul class="repo-list">
+              <li>
+                <a href="https://github.com/manasa-m-23/CCE-NEP-2020-Policy-Analysis" target="_blank" rel="noopener">
+                  <span class="repo-name">CCE-NEP-2020-Policy-Analysis</span>
+                  <span class="repo-meta">Education Policy · Python</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/manasa-m-23/Delimitation-India-Data-Story" target="_blank" rel="noopener">
+                  <span class="repo-name">Delimitation-India-Data-Story</span>
+                  <span class="repo-meta">Demographics · Python</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/manasa-m-23/Heatwave-Data_Stories" target="_blank" rel="noopener">
+                  <span class="repo-name">Heatwave-Data_Stories</span>
+                  <span class="repo-meta">Climate Policy · Python</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/manasa-m-23/Cybersecurity-Risk-Assessment" target="_blank" rel="noopener">
+                  <span class="repo-name">Cybersecurity-Risk-Assessment</span>
+                  <span class="repo-meta">Cyber Risk &amp; ML · Python</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Get Involved -->
+    <section id="get-involved" class="section section-alt reveal">
+      <div class="container">
+        <div class="connect-box">
+          <p class="section-kicker">06 / Get Involved</p>
+          <h2 class="section-title">Get Involved</h2>
+          <p class="connect-heading">Wish to join/volunteer/support or connect with us?</p>
+          <p class="connect-copy">
+            Explore our open research repositories, notebooks, and datasets on GitHub or connect to collaborate on
+            upcoming policy briefs and data stories.
+          </p>
+          <div class="card-actions card-actions-center">
+            <a class="btn btn-primary" href="https://github.com/manasa-m-23" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              <span>Connect on GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    &copy; 2026 The LokLens &middot; Manasa M.
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 The LokLens &middot; Founded by Manasa M.</p>
+      <div class="footer-links">
+        <a href="https://github.com/manasa-m-23" target="_blank" rel="noopener">GitHub</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      </div>
+    </div>
   </footer>
 
-  <script>
-    function openSection(event, sectionId) {
-      var tabcontent = document.getElementsByClassName("tabcontent");
-      for (var i = 0; i < tabcontent.length; i++) {
-        tabcontent[i].classList.remove("active-section");
-      }
-      var tablinks = document.getElementsByClassName("tablinks");
-      for (var j = 0; j < tablinks.length; j++) {
-        tablinks[j].classList.remove("active");
-      }
-      document.getElementById(sectionId).classList.add("active-section");
-      event.currentTarget.classList.add("active");
-    }
-
-    var acc = document.getElementsByClassName("accordion");
-    for (var k = 0; k < acc.length; k++) {
-      acc[k].addEventListener("click", function () {
-        this.classList.toggle("active");
-        var panel = this.nextElementSibling;
-        if (panel.style.maxHeight) {
-          panel.style.maxHeight = null;
-        } else {
-          panel.style.maxHeight = panel.scrollHeight + "px";
-        }
-      });
-    }
-  </script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
