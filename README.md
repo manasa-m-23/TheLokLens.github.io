@@ -25,7 +25,7 @@
 | Section | Focus |
 | :--- | :--- |
 | **About** | Overview of The LokLens, vision statement, and mission |
-| **Policy Briefs** | Concise, evidence-based syntheses of contemporary legal & policy issues (e.g., *Explainable AI*, *Tribal Social Security*) |
+| **Policy Briefs** | Concise, evidence-based syntheses of contemporary legal & policy issues (e.g., *Explainable AI*, *Tribal Social Security*, *Regulating the Trade and Processing of Neural Data*) |
 | **Data Stories** | Visual data narratives exploring Indian public policy (*Delimitation in India*, *Heatwave Crisis in India*) |
 | **Policy Analytics Lab** | Quantitative and ML-driven policy projects (*CCE under NEP 2020*, *Cybersecurity Risk Assessment*) |
 | **Get Involved** | Ways to collaborate, volunteer, or connect with The LokLens |
@@ -58,6 +58,7 @@ TheLokLens.github.io/
 │   └── heatwaves.pdf               # Heatwave Crisis in India report
 ├── policy-briefs/
 │   ├── explainable-ai.pdf          # Explainable AI policy brief
+│   ├── neural-data-regulation.pdf  # Regulating the Trade and Processing of Neural Data policy brief
 │   └── tribal-policy.pdf           # Tribal Social Security policy brief
 ├── index.html                      # Editorial redesigned website (HTML5)
 └── README.md                       # Project documentation
